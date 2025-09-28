@@ -1,0 +1,102 @@
+schema: '2.0'
+stages:
+  data_ingestion:
+    cmd: python src/1_Data_Ingestion.py
+    deps:
+    - path: src/1_Data_Ingestion.py
+      hash: md5
+      md5: aa2c728d6d5f5c86859ac769bbda68f4
+      size: 707
+    outs:
+    - path: data/raw/test.csv
+      hash: md5
+      md5: a991a600274629d81c6df7a7eae4bf4e
+      size: 214688
+    - path: data/raw/train.csv
+      hash: md5
+      md5: 0b2df7efc4c0c71c8e0ad6ad2300f59e
+      size: 869675
+  data_preprocessing:
+    cmd: python src/2_Data_preprocessing.py
+    deps:
+    - path: data/raw/test.csv
+      hash: md5
+      md5: a991a600274629d81c6df7a7eae4bf4e
+      size: 214688
+    - path: data/raw/train.csv
+      hash: md5
+      md5: 0b2df7efc4c0c71c8e0ad6ad2300f59e
+      size: 869675
+    - path: src/2_Data_preprocessing.py
+      hash: md5
+      md5: d9a7bd4d40855efc08c3d1b670b1e9c8
+      size: 2451
+    outs:
+    - path: data/processed/test_processed_data.csv
+      hash: md5
+      md5: 759084bc89b5be9a6f7e73cb5c1ffcc1
+      size: 164382
+    - path: data/processed/train_processed_data.csv
+      hash: md5
+      md5: 759084bc89b5be9a6f7e73cb5c1ffcc1
+      size: 164382
+  feature_engineering:
+    cmd: python src/3_Feature_Engineering.py
+    deps:
+    - path: data/processed/test_processed_data.csv
+      hash: md5
+      md5: 759084bc89b5be9a6f7e73cb5c1ffcc1
+      size: 164382
+    - path: data/processed/train_processed_data.csv
+      hash: md5
+      md5: 759084bc89b5be9a6f7e73cb5c1ffcc1
+      size: 164382
+    - path: src/3_Feature_Engineering.py
+      hash: md5
+      md5: c6a5459731c8b57f3cce10d8180a1ff8
+      size: 1240
+    outs:
+    - path: data/features/test_bow.csv
+      hash: md5
+      md5: d197f992b9908b840544fa5f68800c2f
+      size: 297226
+    - path: data/features/train_bow.csv
+      hash: md5
+      md5: d197f992b9908b840544fa5f68800c2f
+      size: 297226
+  model_building:
+    cmd: python src/4_Model_building.py
+    deps:
+    - path: data/features/test_bow.csv
+      hash: md5
+      md5: d197f992b9908b840544fa5f68800c2f
+      size: 297226
+    - path: data/features/train_bow.csv
+      hash: md5
+      md5: d197f992b9908b840544fa5f68800c2f
+      size: 297226
+    - path: src/4_Model_building.py
+      hash: md5
+      md5: 3b35d368e5492c34b3a84c926f819def
+      size: 480
+    outs:
+    - path: model.pkl
+      hash: md5
+      md5: 55c47edfd78773ec2b1eb246b38dff3b
+      size: 69546
+  model_evaluation:
+    cmd: python src/5_Model_Evaluation.py
+    deps:
+    - path: model.pkl
+      hash: md5
+      md5: 55c47edfd78773ec2b1eb246b38dff3b
+      size: 69546
+    - path: src/5_Model_Evaluation.py
+      hash: md5
+      md5: b3bd61092a153b9d38276b038a2a87c3
+      size: 848
+    outs:
+    - path: metrics.json
+      hash: md5
+      md5: 7a57911040f075b9e515fb39119be833
+      size: 142
